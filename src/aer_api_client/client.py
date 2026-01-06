@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Myst33d <myst33d@gmail.com>
+
 import httpx
 
 from .data import ProductDataRequest, Response, ProductData
