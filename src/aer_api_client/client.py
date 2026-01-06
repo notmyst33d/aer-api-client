@@ -16,7 +16,9 @@ class APIException(Exception):
 
 class Client:
     def __init__(self, base_url: str = "https://aliexpress.ru"):
-        self._client = httpx.AsyncClient(base_url=base_url)
+        self._client = httpx.AsyncClient(
+            base_url=base_url, timeout=httpx.Timeout(10.0, read=None)
+        )
 
     async def get_product_data(self, req: ProductDataRequest) -> Response[ProductData]:
         response = await self._client.get(
