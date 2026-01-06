@@ -29,7 +29,7 @@ class Client:
             )
         content_type = response.headers.get("Content-Type", "application/json")
         if content_type == "application/json":
-            data = await response.json()
+            data = response.json()
             if message := data.get("aer_api_proxy_message"):
                 raise APIException("api error: " + message)
             return Response[ProductData].model_validate(data)
